@@ -83,7 +83,7 @@ export async function updateOrderStatus(orderId: string, newStatus: string) {
   }
 }
 
-export async function deleteOrder(id: string | number) {
+export async function deleteOrder(id: string) {
   try {
     const supabase = await createClient();
     const { error } = await supabase

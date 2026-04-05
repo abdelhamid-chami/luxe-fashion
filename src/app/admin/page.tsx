@@ -256,7 +256,7 @@ export default function AdminDashboard() {
     handleStatusChange(orderId, "Confirmé");
     showToast("Commande confirmée.");
   };
-  const handleDeleteOrder = (orderId: string | number) =>
+  const handleDeleteOrder = (orderId: string) =>
     askConfirm("Supprimer cette commande ?", async () => {
       const res = await deleteOrder(orderId);
       if (res.success) { setOrders(prev => prev.filter(o => o.id !== orderId)); showToast("Commande supprimée.", "info"); }
@@ -386,7 +386,7 @@ export default function AdminDashboard() {
             { id: "add-product", icon: null,        label: "+ Ajouter Produit" },
             { id: "clients",     icon: Users,       label: "Clients" },
           ].map(({ id, icon: Icon, label, badge }) => (
-            <button key={id} onClick={() => setActiveTab(id)}
+            <button key={id} onClick={() => setActiveTab(id as any)}
               className={`flex items-center gap-3 px-4 py-3 text-sm transition-colors ${activeTab === id ? "bg-[var(--primary)] text-white" : "text-[var(--foreground-muted)] hover:text-black"}`}
             >
               {Icon && <Icon size={16} />}
@@ -439,7 +439,7 @@ export default function AdminDashboard() {
         {/* Mobile tabs */}
         <div className="lg:hidden flex mb-6 border-b" style={{ borderColor: "var(--border-light)" }}>
           {[["orders","Commandes"],["products","Catalogue"],["add-product","+ Produit"],["clients","Clients"]].map(([id, label]) => (
-            <button key={id} onClick={() => setActiveTab(id)}
+            <button key={id} onClick={() => setActiveTab(id as any)}
               className={`flex-1 pb-4 text-sm font-medium ${activeTab === id ? "border-b-2 text-[var(--primary)] border-[var(--primary)]" : "text-[var(--foreground-muted)]"}`}
             >{label}</button>
           ))}
